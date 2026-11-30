@@ -5,6 +5,7 @@ console.error("Some error message!");
 
 // ------------- variables -------------
 let price = 1300;                   // number
+
 let koef = 44.05;                   // number
 let length = 1000000n;              // BigInt
 
@@ -23,7 +24,22 @@ user.id = 4455;
 let add = function (a, b) { console.log(a + b); } //  function
 let mult = (a, b) => console.log(a * b);
 
+add(4, 6)
+
 let arr = [10, -3, 0, "red", true, [1, 2, 3], add]; // len: 8
+
+// data types: number string boolean  object function symbol bigint
+
+// undefined vs null
+
+worker = {
+    name: "Oleg",
+    // salary: 0,
+    // salary: null,
+}
+
+worker.salary;  // undefined
+worker.address; // undefined
 
 arr[0];     // 10
 arr[5][0];  // 1
@@ -125,3 +141,6 @@ let exit = confirm("Do you want to exit?");
 
 if (exit) console.log("Have a good day!");
 else console.log("Let's continue!");
+
+const code = +prompt("Enter age:");
+console.log("Age: ", code, " - Type: ", typeof (code));

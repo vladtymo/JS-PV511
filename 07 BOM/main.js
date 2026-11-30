@@ -14,6 +14,8 @@ window.addEventListener("beforeunload", (event) => {
 // --------- history
 console.log(window.history);
 
+// history.back();
+// history.forward();
 //history.go(-3);   // go back 3 pages
 //history.go(3);    // go forward 3 pages
 
@@ -22,25 +24,37 @@ forwardBtn.onclick = () => history.forward();
 
 // --------- screen
 console.log(window.screen);
+const title = document.querySelector('h1');
 
 screen.orientation.onchange = () => {
-    alert("Rotated!");
+    if (screen.orientation.type === 'landscape-primary')
+        title.style.backgroundColor = 'lightblue';
+    else
+        title.style.backgroundColor = 'darkblue';
 }
 
 // --------- location
 console.log(location);
 
 w3schoolBtn.onclick = () => {
-    //location.assign("https://w3schools.com"); // save history
-    location.replace("https://w3schools.com"); // remove history
+    location.assign("https://w3schools.com");     // save history
+    // location.replace("https://w3schools.com"); // remove history
+}
+
+openWindow.onclick = () => {
+    window.open("https://w3schools.com", "_blank");
 }
 
 // --------- navigator
 console.log(navigator);
 
 // --------- geolocation
-console.log(navigator.geolocation);
-
-navigator.geolocation.getCurrentPosition((res) => {
-    console.log(`My location: ${res.coords.latitude} : ${res.coords.longitude}`);
-}, () => console.warn("Cannot get your location!"));
+function askForGeo() {
+    console.log(navigator.geolocation);
+    
+    navigator.geolocation.getCurrentPosition(
+        (result) => {
+            console.log(`My location: ${result.coords.latitude} : ${result.coords.longitude}`);
+        }, 
+        () => console.warn("Cannot get your location!"));
+}

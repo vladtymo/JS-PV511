@@ -40,8 +40,18 @@ array.forEach((elem, ind) => {
 
 console.log("for in");
 // iterate over keys: 0, 1, 2, 3, 4...
+
+array = [120, -6, 10];
+contacts = new Map() 
+contacts.set("Oleg", "oleg@example.com");
+contacts.set("Vlad", "vlad@example.com");
+
 for (const key in array) {
-    console.log(key);
+    console.log(key); // 0, 1, 2
+}
+
+for (const item of array) {
+    console.log(item); // 120, -6, 10
 }
 
 // let user = {

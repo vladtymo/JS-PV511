@@ -26,6 +26,9 @@ console.log(`a != b: ${5 != 3}`); // true
 console.log(`a === b: ${'5' === 5}`); // false
 console.log(`a !== b: ${5 !== 3}`); // true
 
+5 == '5';  // true
+5 === '5'; // false
+
 // falsy values: false, 0, null, undefined, "", '', NaN
 console.log(`null == undefined: ${null == undefined}`); // true
 console.log(`null === undefined: ${null === undefined}`); // false
@@ -89,6 +92,7 @@ console.log(number); // 354
 console.log(isNaN(number));
 console.log("Type of variable:", typeof (number));
 
+// NaN - not a number
 let age = +prompt("Enter your age:");
 // age - NaN
 

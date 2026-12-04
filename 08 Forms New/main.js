@@ -12,6 +12,8 @@ const favoriteInput = contactForm['favorite'];
 
 // const addBtn = document.querySelector("#addBtn");
 
+const contacts = [];
+
 contactForm.onsubmit = (event) => {
 
     event.preventDefault(); // Prevent the form from submitting and refreshing the page
@@ -38,7 +40,8 @@ contactForm.onsubmit = (event) => {
     //     </tr>
     // `;
 
-    contactTableBody.appendChild(newContact.getContactTableRow());
+    contacts.push(newContact);
+    contactTableBody.appendChild(Contact.getContactTableRow(newContact));
 
     console.log(newContact);
 }
@@ -54,19 +57,39 @@ class Contact {
         this.favorite = favorite;
     }
 
-    getContactTableRow() {
+    static getContactTableRow(contact) {
         const newRow = document.createElement("tr");
         newRow.innerHTML = `
-            <td>${this.id}</td>
-            <td>${this.name}</td>
-            <td>${this.email}</td>
-            <td>${this.birthdate}</td>
-            <td>${this.isFavoriteYesNo}</td>
+            <td>${contact.id}</td>
+            <td>${contact.name}</td>
+            <td>${contact.email}</td>
+            <td>${contact.birthdate}</td>
+            <td>${Contact.getFavoriteYesNo(contact)}</td>
         `;
         return newRow;
     }
 
-    get isFavoriteYesNo() {
-        return this.favorite ? "Yes" : "No";
+    static getFavoriteYesNo(contact) {
+        return contact.favorite ? "Yes" : "No";
     }
 }
+
+// ------- Local Storage Integration ------- 
+const key = "contact-list";
+
+function load() {
+    const storedContacts = localStorage.getItem(key);
+    if (storedContacts == null) return;
+
+    contacts.push(...JSON.parse(storedContacts));
+
+    contacts.forEach(contact => {
+        contactTableBody.appendChild(Contact.getContactTableRow(contact));
+    });
+}
+function save() {
+    localStorage.setItem(key, JSON.stringify(contacts));
+}
+
+window.onbeforeunload = save;
+window.onload = load;

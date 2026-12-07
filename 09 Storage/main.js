@@ -33,8 +33,8 @@ function save() {
     localStorage.setItem(key, JSON.stringify(numbers));
 }
 
-window.addEventListener('beforeunload', save);
-window.addEventListener('load', load);
+//window.addEventListener('beforeunload', save);
+//window.addEventListener('load', load);
 // or
 //window.onbeforeunload = save;
 //window.onload = load;

@@ -31,7 +31,7 @@ while (!pattern.test(email)) {
 */
 
 // TASK: validate group name: GF-45 HH-12
-pattern = /([A-Z]{2})-(\d{2})/g;
+pattern = /([A-Z]{2})-\d{2}/g;
 
 const text = "Hello! Group PS-44 has 12 students! RJ-45, YY-10 also.";
 
@@ -54,7 +54,7 @@ console.log("Others matches:", Array.from(text.matchAll(pattern)));
 
 // --------- string.replace(pattern, new_value)
 // group value: $group_number ($1 $2...)
-console.log("Replaced string:", text.replace(pattern, "[$1-**]"));
+console.log("Replaced string:", text.replace(pattern, "[$1-??]"));
 
 // -------------- flag [m] - multiline mode
 // TASK: validate car number in each line

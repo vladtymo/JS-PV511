@@ -10,3 +10,8 @@ h1 {
     border-radius: 6px;
     text-transform: uppercase;
 }
+
+p {
+    text-wrap: wrap;
+    word-break: break-word;
+}

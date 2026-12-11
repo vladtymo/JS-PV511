@@ -57,8 +57,22 @@ hardWork
         h1.style.backgroundColor = "lightcoral";
     }) // on rejected
 
-// create the promise that grenerate users and return them
+// ----------------- sync vs async function
 function getUsers() {
+    if (Math.random() < 0.3) // 30%
+        throw new Error("Something went wrong with user generation!");
+
+    // create user array
+    const users = [];
+    for (let i = 0; i < 1000000; i++) {
+        users.push({ id: 1000 + i, name: `Test${i}` });
+    }
+
+    return users;
+}
+
+// create the promise that grenerate users and return them
+function getUsersAsync() {
     return new Promise((res, rej) => {
         if (Math.random() < 0.3) // 30%
             rej(new Error("Something went wrong with user generation!"));
@@ -76,40 +90,26 @@ function getUsers() {
 // -------- .then() - handling the promise result
 // Promise states: pending -> fullfiled / rejected
 
-// handle getUsers promise
-getUsers()
-    .then((users) => {
-        console.log("Users generated successfully");
-        console.log(users);
+// ---- synchronous call
+const users = getUsers(); // 10s delay
+console.log(users);
+
+// ---- asynchronous call
+// const promise = getUsersAsync(); // do not wait and continue app
+// console.log(promise);
+
+getUsersAsync()
+    .then(users => console.log(users))
+    .catch(err => console.warn(err.message));
+
+// ------- chain of promises 
+getUsersAsync()                                    // first async work
+    .then(users => {
+        console.log("User count:", users.length);
+        return getUsersAsync();                    // second async work
     })
-    .catch((err) => console.warn(err.message));
-
-
-// TASK: get data from the database asynchronously
-function getActiveUser(ip) {
-    return new Promise((res, rej) => {
-        if (ip === '198.0.0.3')
-            setTimeout(() => {
-                b = 30;
-                res({ id: 1002, login: 'vlad ' });
-                console.log("end!");
-            }, 1000);
-        else
-            rej(new Error("Invalid IP address!"));
-    });
-};
-
-const ip = "198.0.0.3"; // prompt("Enter IP:");
-
-// --- chain of promises 
-getActiveUser(ip)
-    .then(res => {
-        console.log("Active user:", res);
-        // async work
-        return getActiveUser("0.0.0.0");
-    })
-    .then((res) => console.log(res))
-    .catch(err => console.log(err.message)); // break the chain and handle error
+    .then((users) => console.log(users))
+    .catch(err => console.log(err.message)); // break the chain and handle error    
 
 //... continue ...
 console.log("------ The end! Continue -------");

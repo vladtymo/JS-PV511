@@ -24,7 +24,7 @@ async function showUsers() {
     //     .then(users => console.log(users));
 
     // 2 - handle with [await]
-    const response = await fetch("https://dummyjson.com/comments");
+    const response = await fetch("https://dummyjson.com/comments", ); // GET
     console.log(response.status);
 
     const data = await response.json();
@@ -33,6 +33,24 @@ async function showUsers() {
 }
 
 showUsers();
+
+// -------- POST request with fetch()
+fetch('https://jsonplaceholder.typicode.com/posts', {
+    method: 'POST',
+    body: JSON.stringify({
+        title: 'foo',
+        body: 'bar',
+        userId: 1,
+    }),
+    headers: {
+        'Content-type': 'application/json; charset=UTF-8',
+    },
+    })
+  .then(response => {
+    console.log("Response status: ", response.statusText, response.status);
+    return response.json();
+  })
+  .then(json => console.log(json))
 
 //... continue ...
 console.log("------ The end! Continue -------");
